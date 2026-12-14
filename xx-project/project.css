@@ -125,7 +125,7 @@ footer a {
 }
 .introduction {
   text-align: center;
-  padding-block: clamp(36px, 3.6vw, 60px) clamp(26px, 2.5vw, 40px);
+  padding-block: clamp(32px, 3vw, 46px) clamp(22px, 2vw, 32px);
 }
 h1,
 h2 {
@@ -147,6 +147,47 @@ h1 span {
   line-height: 1.2;
   letter-spacing: -0.032em;
   color: var(--blue);
+}
+.resources {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  font-size: 0.88rem;
+  font-weight: 560;
+  line-height: 1.35;
+}
+.resources > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 17px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+}
+.resources svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.resources small {
+  color: var(--sub);
+  font-size: 0.86em;
+  font-weight: 430;
+}
+.resources a {
+  background: var(--ink);
+  border-color: transparent;
+  color: white;
+}
+.resources a:hover {
+  background: var(--blue);
 }
 .intro-line {
   max-width: 720px;
@@ -604,7 +645,24 @@ footer {
     font-size: clamp(1.95rem, 8.7vw, 2.6rem);
   }
   .introduction {
-    padding: 33px 0 24px;
+    padding: 27px 0 20px;
+  }
+  .resources {
+    margin-top: 18px;
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+  .resources > * {
+    padding: 6px 2.4vw;
+    gap: 4px;
+  }
+  .resources > span {
+    display: grid;
+    grid-template-columns: auto auto;
+    row-gap: 1px;
+  }
+  .resources small {
+    grid-column: 1 / -1;
   }
   .intro-line {
     font-size: 0.95rem;
