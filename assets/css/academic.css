@@ -529,6 +529,8 @@ pre {
 
 footer {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
   justify-content: space-between;
   border-top: 1px solid var(--line);
   padding-block: 1.6rem;
@@ -540,7 +542,25 @@ footer a {
   color: inherit;
 }
 
+.credits {
+  margin-right: auto;
+}
+
+.credits a {
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.credits a:hover {
+  color: var(--link);
+}
+
 @media (max-width: 960px) {
+  .credits {
+    order: 1;
+    flex-basis: 100%;
+  }
+
   .intro {
     grid-template-columns: 64% 30%;
   }
