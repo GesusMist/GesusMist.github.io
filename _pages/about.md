@@ -8,8 +8,8 @@ institution: Texas A&M University
 institution_url: https://www.tamu.edu/
 ---
 
-I’m interested in using **computer graphics and vision** to reconstruct and simulate the physical world. I also study **computational game theory** to understand how incentives shape the decisions of people and AI agents.
+I’m interested in computer vision and graphics. Specificly, I am curious on how geometry and physics prior can guide generation so that contents stay consistent across viewpoints and over time.
 
-I earned my B.S. from [ShanghaiTech University](https://www.shanghaitech.edu.cn/en/), where [Prof. Dengji Zhao](http://dengji-zhao.net/) advised me. I’ve worked at MARS Lab and contributed to [Hyper3D](https://hyper3d.ai/) at Deemos.
+During master, I am fortunate to be advised by [Prof. Nima Kalantari](https://people.engr.tamu.edu/nimak/) and study on **panorama image generation**. I earned my B.Eng. from [ShanghaiTech University](https://www.shanghaitech.edu.cn/en/), where I was fortunate to study online cooperative games with [Prof. Dengji Zhao](http://dengji-zhao.net/). I also appreciate my experience working on real-time 3D animation in MARS Lab and [Hyper3D](https://hyper3d.ai/).
 
-I’m seeking research opportunities and plan to apply to PhD programs in 2027.
+I’m seeking research opportunities and applying to 2027 Fall PhD programs.

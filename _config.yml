@@ -8,11 +8,11 @@ last_name: Gu
 chinese_name: 顾实
 email: gesusm233@gmail.com
 description: >-
-  Shi Gu is an M.S. student in Computer Science at Texas A&M University interested in computer graphics, computer vision, and computational game theory.
+  Shi Gu is an M.S. student at Texas A&M University studying 360° panorama generation and how geometry and physics can guide video and 4D generation.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: Shi Gu, 顾实, Texas A&M University, computer graphics, computer vision, computational game theory
+keywords: Shi Gu, 顾实, Texas A&M University, panorama generation, video generation, 4D generation, multi-view consistency, temporal consistency
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: globe.svg
 
@@ -253,6 +253,8 @@ exclude:
   - assets/img/prof_pic.jpg
   - assets/img/prof_pic_color.png
   - signature.HEIC
+  - resume.pdf
+  - "*SOP*.pdf"
   - purgecss.config.js
   - README.md
   - readme_preview/
