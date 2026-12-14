@@ -505,59 +505,152 @@ h3::before {
   font-size: 1.04rem;
   line-height: 1.65;
 }
-.pair-select {
+.study-select {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 880px;
+  margin: 28px auto 0;
+  border-bottom: 1px solid var(--line);
+}
+.study-select button {
+  margin-bottom: -1px;
+  padding: 12px 8px;
+  line-height: 1.35;
+  border-bottom: 3px solid transparent;
+  color: var(--body);
+  font-weight: 560;
+  text-wrap: balance;
+}
+.study-select button:hover,
+.study-select button[aria-pressed="true"] {
+  color: var(--blue);
+}
+.study-select button[aria-pressed="true"] {
+  border-color: currentColor;
+}
+.finding {
+  max-width: 795px;
+  margin: 20px auto 24px;
+  color: var(--body);
+  text-align: center;
+  text-wrap: pretty;
+}
+.study-controls,
+.pair-select,
+.values,
+.side-by-side {
   display: flex;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
-  justify-content: center;
-  margin: 25px auto;
-  font-size: 0.9rem;
+}
+.study-controls {
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
   font-weight: 550;
 }
-.pair-select button {
+.study-controls button {
   border-radius: 24px;
-  padding: 8px 18px;
+  padding: 7px 16px;
   color: var(--body);
   border: 1px solid var(--line);
 }
-.pair-select button:hover {
+.study-controls button:hover {
   border-color: var(--blue);
 }
-.pair-select button[aria-pressed="true"] {
+.study-controls button[aria-pressed="true"] {
   background: var(--ink);
+  border-color: var(--ink);
   color: white;
 }
+.side-by-side svg {
+  width: 1.2em;
+  height: 1.2em;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  fill: none;
+}
+.narrow-label {
+  display: none;
+}
+.values {
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.values button {
+  padding-inline: 9px;
+  min-width: 39px;
+}
+.values > :first-child {
+  color: var(--sub);
+  margin-right: 4px;
+}
+.values var {
+  font: italic 1.15rem var(--serif);
+}
 .pair {
-  margin-top: 24px;
+  margin-top: 15px;
+}
+.pair figcaption {
+  margin-top: 14px;
 }
 .split {
   --cut: 50%;
+  display: grid;
+  grid-template-columns: 100%;
   aspect-ratio: 2;
+}
+.split img,
+.label {
+  grid-area: 1 / 1;
 }
 .split img {
   width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: 2;
 }
-.averaged {
+.variant {
+  z-index: 1;
   clip-path: inset(0 calc(100% - var(--cut)) 0 0);
 }
 .label {
-  position: absolute;
-  top: 18px;
+  z-index: 2;
+  align-self: start;
+  margin: 18px;
   padding: 6px 14px;
   font-size: 0.85rem;
   font-weight: 500;
 }
 .left {
-  left: 18px;
+  justify-self: start;
 }
 .right {
-  right: 18px;
+  justify-self: end;
+}
+.split[data-paired] {
+  aspect-ratio: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: white;
+}
+.split[data-paired] .variant {
+  clip-path: none;
+}
+.split[data-paired] .reference,
+.split[data-paired] .right {
+  grid-area: 1 / 2;
+}
+.split[aria-busy] > *,
+.split[data-error] > * {
+  visibility: hidden;
+}
+.split[aria-busy],
+.split[data-error] {
+  background: #eef2f7;
 }
 .split input {
-  z-index: 1;
+  z-index: 4;
   position: absolute;
   inset: 0;
   opacity: 0;
@@ -568,6 +661,7 @@ h3::before {
   touch-action: pan-y;
 }
 .divider {
+  z-index: 3;
   position: absolute;
   top: 0;
   bottom: 0;
@@ -601,6 +695,13 @@ footer {
   padding-block: 28px;
 }
 
+@media (max-width: 900px) {
+  .values {
+    width: 100%;
+    order: 1;
+    justify-content: center;
+  }
+}
 @media (max-width: 800px) {
   header {
     height: 66px;
@@ -623,6 +724,25 @@ footer {
   }
   .abstract p {
     font-size: 1rem;
+  }
+  .split[data-paired] {
+    grid-template-columns: 100%;
+  }
+  .split[data-paired] .reference,
+  .split[data-paired] .right {
+    grid-area: 2 / 1;
+  }
+  .side-by-side svg {
+    transform: rotate(90deg);
+  }
+  .narrow-label {
+    display: inline;
+  }
+  .wide-label {
+    display: none;
+  }
+  .study-select button {
+    font-size: 0.91rem;
   }
 }
 @media (max-width: 600px) {
@@ -717,19 +837,40 @@ footer {
     font-size: 0.78rem;
     margin: 18px auto 0;
   }
-  .split {
-    aspect-ratio: 1.26;
+  .study-select {
+    margin-top: 14px;
+  }
+  .study-select button {
+    font-size: clamp(0.76rem, 3.2vw, 0.9rem);
+    padding: 10px 2px;
+    overflow-wrap: anywhere;
+  }
+  .finding {
+    font-size: 0.91rem;
+    margin: 16px auto 20px;
+  }
+  .study-controls,
+  .pair-select,
+  .side-by-side {
+    font-size: clamp(0.72rem, 2.86vw, 0.83rem);
+    gap: 5px;
+  }
+  .study-controls button {
+    padding: 7px clamp(6px, 2.3vw, 12px);
+  }
+  .values {
+    margin-top: 6px;
+  }
+  .values button {
+    min-width: 35px;
+  }
+  .pair {
+    margin-top: 12px;
   }
   .label {
     font-size: 0.71rem;
     padding: 5px 9px;
-    top: 9px;
-  }
-  .left {
-    left: 9px;
-  }
-  .right {
-    right: 9px;
+    margin: 9px;
   }
   .divider svg {
     width: 34px;

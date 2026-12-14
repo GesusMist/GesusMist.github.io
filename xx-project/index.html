@@ -26,7 +26,7 @@ search: false
       <nav aria-label="Project">
         <a href="#gallery">Gallery</a>
         <a href="#method">Method</a>
-        <a href="#comparison">Comparison</a>
+        <a href="#comparison">Ablations</a>
       </nav>
     </header>
     <main>
@@ -241,49 +241,147 @@ search: false
         </ol>
       </section>
 
-      <section class="wrap section" id="comparison" aria-labelledby="comparison-heading">
-        <h2 id="comparison-heading">Ablation study</h2>
-        <p class="intro-line">
-          We compare the full method with a variant that removes gradient-domain synchronization. Replacing screened Poisson reconstruction with
-          weighted RGB averaging blurs fine structures, including tree branches and the edges of stone blocks.
-        </p>
-        <div class="pair-select" role="group" aria-label="Comparison scene" hidden>
-          <button type="button" aria-pressed="true" data-scene="forest" data-average="./media/forest-rgb.webp" data-result="./media/forest.webp">
-            Forest
-          </button>
-          <button type="button" aria-pressed="false" data-scene="ruins" data-average="./media/ruins-rgb.webp" data-result="./media/ruins.webp">
-            Ruins
+      <section class="wrap section study" id="comparison" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">Component ablations</h2>
+        <p class="intro-line">We remove one component at a time. Each pair uses the same prompt, random seed, and 28 sampling steps.</p>
+        <div class="study-select" role="group" aria-label="Component to ablate" hidden>
+          <button type="button" data-study="independent" aria-pressed="true">Noise initialization</button>
+          <button type="button" data-study="no-residual" aria-pressed="false">VAE residual correction</button>
+          <button type="button" data-study="rgb" aria-pressed="false">Gradient-domain fusion</button>
+        </div>
+        <div class="finding" aria-live="polite">
+          <p data-for="independent">
+            We replace geometry-consistent initialization with independent Gaussian noise in each view. Overlapping views then predict different
+            content, blurring branches in Forest and stone structures in Ruins.
+          </p>
+          <p data-for="no-residual" hidden>
+            Without VAE residual correction, reconstruction errors accumulate as we repeatedly decode and re-encode each view. Colors become more
+            muted and contrast decreases in both scenes.
+          </p>
+          <p data-for="rgb" hidden>
+            Replacing screened Poisson reconstruction with weighted RGB averaging blurs fine structures. Compare the tree branches in Forest and the
+            edges of the stone blocks in Ruins.
+          </p>
+        </div>
+        <div class="study-controls" hidden>
+          <div class="pair-select" role="group" aria-label="Component ablation scene">
+            <button type="button" aria-pressed="true" data-scene="forest">Forest</button>
+            <button type="button" aria-pressed="false" data-scene="ruins">Ruins</button>
+          </div>
+          <button type="button" class="side-by-side" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="8" height="14" rx="1" />
+              <rect x="14" y="5" width="8" height="14" rx="1" />
+            </svg>
+            <span class="wide-label">Side by side</span><span class="narrow-label">Stack</span>
           </button>
         </div>
         <figure class="pair">
           <div class="split">
             <img
-              class="blended"
+              class="variant"
               loading="lazy"
-              src="./media/forest.webp"
+              src="./media/ablations/forest-independent.webp"
               width="4096"
               height="2048"
-              alt="Forest with screened Poisson reconstruction"
+              alt="Forest · Independent noise"
             />
-            <img class="averaged" loading="lazy" src="./media/forest-rgb.webp" width="4096" height="2048" alt="Forest with weighted RGB averaging" />
-            <span class="label left glass">RGB averaging</span>
-            <span class="label right glass">Screened Poisson</span>
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value="50"
-              aria-label="Share of the panorama shown with RGB averaging"
-              aria-describedby="inspect"
-              hidden
-            />
+            <img class="reference" loading="lazy" src="./media/forest.webp" width="4096" height="2048" alt="Forest · Full method" />
+            <span class="label left glass">Independent noise</span>
+            <span class="label right glass">Full method</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Forest comparison divider" hidden />
             <span class="divider" aria-hidden="true" hidden>
-              <svg viewBox="0 0 24 24">
-                <path d="m9 8-4 4 4 4m6-8 4 4-4 4" />
-              </svg>
+              <svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4" /></svg>
             </span>
           </div>
-          <figcaption id="inspect" aria-live="polite">Compare the fine tree branches in the two panoramas.</figcaption>
+          <figcaption aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap section study" id="settings" aria-labelledby="settings-heading">
+        <h2 id="settings-heading">Camera and reconstruction settings</h2>
+        <p class="intro-line">
+          The reference uses 89 views on a spherical Fibonacci lattice, an 80° field of view, and a color weight of <var>λ</var> = 1.5. We vary one
+          setting at a time.
+        </p>
+        <div class="study-select" role="group" aria-label="Setting to vary" hidden>
+          <button type="button" data-study="views" aria-pressed="true">View count</button>
+          <button type="button" data-study="rings" aria-pressed="false">Camera layout</button>
+          <button type="button" data-study="lambda" aria-pressed="false">Color weight <var>λ</var></button>
+        </div>
+        <div class="finding" aria-live="polite">
+          <p data-for="views">
+            Fewer views reduce overlap at a fixed field of view.
+            <span data-example="fireworks"
+              >With 15 views, bursts repeat in a row above the skyline. With 89 views, they vary more in height and size.</span
+            >
+            <span data-example="forest" hidden
+              >With 15 views, the tree roots form a series of arches. With 89 views, the trunks meet the ground separately, leaving the stream
+              visible.</span
+            >
+            <span data-example="reef" hidden
+              >The water surface appears in separate patches with 15 views and forms a continuous band with 89 views.</span
+            >
+          </p>
+          <p data-for="rings" hidden>
+            Both layouts cover the sphere with an area-weighted mean of 12.1 views per direction. On the evaluation grid, coverage ranges from 7 to 19
+            views for latitude rings and from 9 to 17 for the Fibonacci lattice.
+          </p>
+          <p data-for="lambda" hidden>
+            A smaller <var>λ</var> gives more weight to local gradients. At 0.1, pronounced outlines appear around the balloons and corals. Increasing
+            <var>λ</var> pulls the reconstruction closer to the smoother RGB average.
+          </p>
+        </div>
+        <div class="study-controls" hidden>
+          <div class="pair-select" role="group" aria-label="Parameter study scene">
+            <button type="button" aria-pressed="true" data-scene="fireworks" data-for="views rings">Firework</button>
+            <button type="button" aria-pressed="false" data-scene="forest" data-for="views rings">Forest</button>
+            <button type="button" aria-pressed="false" data-scene="reef" data-for="views lambda">Underwater</button>
+            <button type="button" aria-pressed="false" data-scene="balloons" data-for="rings lambda" hidden>Air Balloons</button>
+          </div>
+          <div class="values" role="group" aria-label="Number of views" data-for="views">
+            <span>Views</span>
+            <button type="button" aria-pressed="true">15</button>
+            <button type="button" aria-pressed="false">29</button>
+            <button type="button" aria-pressed="false">49</button>
+            <button type="button" aria-pressed="false">69</button>
+          </div>
+          <div class="values" role="group" aria-label="Color weight" data-for="lambda" hidden>
+            <var>λ</var>
+            <button type="button" aria-pressed="true">0.1</button>
+            <button type="button" aria-pressed="false">0.5</button>
+            <button type="button" aria-pressed="false">1</button>
+            <button type="button" aria-pressed="false">2</button>
+            <button type="button" aria-pressed="false">5</button>
+            <button type="button" aria-pressed="false">10</button>
+          </div>
+          <button type="button" class="side-by-side" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="8" height="14" rx="1" />
+              <rect x="14" y="5" width="8" height="14" rx="1" />
+            </svg>
+            <span class="wide-label">Side by side</span><span class="narrow-label">Stack</span>
+          </button>
+        </div>
+        <figure class="pair">
+          <div class="split">
+            <img
+              class="variant"
+              loading="lazy"
+              src="./media/ablations/fireworks-views-15.webp"
+              width="4096"
+              height="2048"
+              alt="Firework · 15 views"
+            />
+            <img class="reference" loading="lazy" src="./media/fireworks.webp" width="4096" height="2048" alt="Firework · 89 views" />
+            <span class="label left glass">15 views</span>
+            <span class="label right glass">89 views</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Firework comparison divider" hidden />
+            <span class="divider" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 24"><path d="m9 8-4 4 4 4m6-8 4 4-4 4" /></svg>
+            </span>
+          </div>
+          <figcaption aria-live="polite" aria-atomic="true"></figcaption>
         </figure>
       </section>
     </main>
