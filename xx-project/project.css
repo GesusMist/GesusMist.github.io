@@ -136,13 +136,18 @@ h2 {
   text-wrap: balance;
 }
 h1 {
-  font-size: clamp(2.6rem, 5vw, 4.55rem);
-  letter-spacing: -0.055em;
+  font-size: clamp(2rem, 4.65vw, 3.85rem);
+  letter-spacing: -0.05em;
 }
 h1 span {
+  display: block;
+  margin-top: 0.32em;
+  font-size: 0.63em;
+  font-weight: 460;
+  line-height: 1.2;
+  letter-spacing: -0.032em;
   color: var(--blue);
 }
-.introduction p,
 .intro-line {
   max-width: 720px;
   margin: 14px auto 0;
@@ -390,6 +395,26 @@ h2 {
   line-height: 1.76;
   color: var(--body);
 }
+.pipeline {
+  margin-top: 34px;
+}
+.diagram {
+  overflow-x: auto;
+}
+.diagram img {
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+}
+.pipeline figcaption {
+  display: none;
+}
+@media (max-width: 999px) {
+  .pipeline figcaption {
+    display: block;
+    margin-top: 10px;
+  }
+}
 .steps {
   list-style: none;
   padding: 0;
@@ -402,18 +427,12 @@ h2 {
 .steps li {
   counter-increment: steps;
 }
-.steps img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
-  background: #f3f7fd;
-  margin-bottom: 22px;
-}
 h3 {
   font-size: 1.14rem;
   font-weight: 630;
   letter-spacing: -0.035em;
   line-height: 1.35;
+  text-wrap: balance;
 }
 h3::before {
   content: counter(steps, decimal-leading-zero);
@@ -426,6 +445,20 @@ h3::before {
   margin-top: 10px;
   font-size: 0.96rem;
   color: var(--body);
+}
+.steps var,
+.steps math {
+  font-family: var(--serif);
+  font-size: 1.08em;
+  color: var(--ink);
+}
+.steps sub {
+  line-height: 0;
+}
+.steps mi {
+  /* Use the local font's Latin letters instead of its missing mathematical Unicode glyphs. */
+  text-transform: none;
+  font-style: italic;
 }
 .intro-line {
   font-size: 1.04rem;
@@ -531,9 +564,6 @@ footer {
   header {
     height: 66px;
   }
-  .introduction p {
-    font-size: 1rem;
-  }
   .stage {
     --inset: 14px;
   }
@@ -549,10 +579,6 @@ footer {
     margin-inline: auto;
     grid-template-columns: 1fr;
     gap: 32px;
-  }
-  .steps img {
-    height: 140px;
-    margin-bottom: 16px;
   }
   .abstract p {
     font-size: 1rem;
@@ -575,12 +601,11 @@ footer {
     font-size: 0.79rem;
   }
   h1 {
-    font-size: clamp(2.2rem, 9.5vw, 3.05rem);
+    font-size: clamp(1.95rem, 8.7vw, 2.6rem);
   }
   .introduction {
     padding: 33px 0 24px;
   }
-  .introduction p,
   .intro-line {
     font-size: 0.95rem;
     text-wrap: pretty;

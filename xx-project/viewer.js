@@ -177,7 +177,7 @@
         get(".count").textContent = [index + 1, scenes.length].map((v) => String(v).padStart(2, "0")).join(" / ");
         get("#scene-name").textContent = link.textContent.trim();
         image.alt = scene.dataset.alt;
-        canvas.setAttribute("aria-label", "Interactive panorama. " + image.alt);
+        canvas.setAttribute("aria-label", link.textContent.trim() + ". " + image.alt);
         if (image.src === next.src) reset();
         else image.src = next.src;
         notice.hidden = true;
@@ -241,7 +241,7 @@
   get("#flat").onclick = () => projection(false);
   get("#sphere").onclick = () => projection(true);
   get(".tools").hidden = false;
-  canvas.setAttribute("aria-label", "Interactive panorama. " + image.alt);
+  canvas.setAttribute("aria-label", scene.textContent.trim() + ". " + image.alt);
   new ResizeObserver(render).observe(stage);
   canvas.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
@@ -283,7 +283,7 @@
   get(".divider").hidden = false;
   function split() {
     get(".split").style.setProperty("--cut", slider.value + "%");
-    slider.setAttribute("aria-valuetext", slider.value + "% RGB averaging, " + (100 - slider.value) + "% gradient blending");
+    slider.setAttribute("aria-valuetext", slider.value + "% weighted RGB averaging, " + (100 - slider.value) + "% screened Poisson reconstruction");
     get(".left").hidden = +slider.value < 10;
     get(".right").hidden = +slider.value > 90;
   }
@@ -296,12 +296,10 @@
     pairs.forEach((b) => b.setAttribute("aria-pressed", button === b));
     get(".averaged").src = average;
     get(".blended").src = result;
-    get(".averaged").alt = "RGB averaging in " + button.textContent;
-    get(".blended").alt = "Gradient blending in " + button.textContent;
+    get(".averaged").alt = button.textContent.trim() + " with weighted RGB averaging";
+    get(".blended").alt = button.textContent.trim() + " with screened Poisson reconstruction";
     get("#inspect").textContent =
-      scene === "forest"
-        ? "Move the divider to compare fine branches and the texture of moss along the stream."
-        : "Move the divider to compare the edges of the columns and the joints between paving stones.";
+      scene === "forest" ? "Move the divider to compare the fine tree branches." : "Move the divider to compare the edges of the stone blocks.";
   }
   pairs.forEach((button) => button.addEventListener("click", () => compare(button)));
   compare(pairs[0]);

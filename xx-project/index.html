@@ -14,7 +14,7 @@ search: false
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
     <meta name="referrer" content="no-referrer" />
-    <title>XX Project · 360° Panorama Generation</title>
+    <title>XX Project · Training-Free Panorama Generation via Gradient-Domain Diffusion Synchronization</title>
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
     <link rel="stylesheet" href="./project.css" />
     <script src="./viewer.js" defer></script>
@@ -31,8 +31,7 @@ search: false
     </header>
     <main>
       <div class="wrap introduction">
-        <h1><span>360°</span> Panorama Generation</h1>
-        <p>We blend image gradients across overlapping views to generate detailed panoramas from text without additional training.</p>
+        <h1>Training-Free Panorama Generation <span>via Gradient-Domain Diffusion Synchronization</span></h1>
       </div>
 
       <section class="wrap" id="gallery" aria-label="Panorama gallery">
@@ -74,7 +73,7 @@ search: false
             <div class="stage-bottom">
               <div class="scene-title" aria-live="polite" aria-atomic="true">
                 <span class="count">01 / 06</span>
-                <span id="scene-name">Balloon valley</span>
+                <span id="scene-name">Air Balloons</span>
               </div>
               <div class="tools glass" role="group" aria-label="Viewer controls" hidden>
                 <button class="perspective" type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">
@@ -110,30 +109,33 @@ search: false
               aria-current="true"
             >
               <img src="./media/balloons-small.webp" width="480" height="240" alt="" />
-              <span>Balloon valley</span>
+              <span>Air Balloons</span>
             </a>
             <a href="./media/aurora.webp" data-yaw="-59" data-pitch="-7" data-alt="Green curtains of light over a field of blue icebergs">
               <img src="./media/aurora-small.webp" width="480" height="240" alt="" />
-              <span>Northern lights</span>
+              <span>Aurora</span>
             </a>
             <a href="./media/forest.webp" data-yaw="-110" data-pitch="-24" data-alt="Sunlight filtering through moss-covered trees beside a stream">
               <img src="./media/forest-small.webp" width="480" height="240" alt="" />
-              <span>Misty forest</span>
+              <span>Forest</span>
             </a>
             <a href="./media/fireworks.webp" data-yaw="145" data-pitch="16" data-alt="Fireworks above a city skyline and illuminated bridges at dusk">
               <img src="./media/fireworks-small.webp" width="480" height="240" alt="" />
-              <span>City lights</span>
+              <span>Firework</span>
             </a>
             <a href="./media/ruins.webp" data-yaw="-100" data-pitch="-5" data-alt="Ruined stone arches and columns beneath the Milky Way">
               <img src="./media/ruins-small.webp" width="480" height="240" alt="" />
-              <span>Ancient ruins</span>
+              <span>Ruins</span>
             </a>
             <a href="./media/reef.webp" data-yaw="58" data-pitch="-11" data-alt="Sunbeams falling on colorful corals and schools of fish">
               <img src="./media/reef-small.webp" width="480" height="240" alt="" />
-              <span>Coral reef</span>
+              <span>Underwater</span>
             </a>
           </div>
-          <figcaption>Generated with FLUX.1-dev at 4096 × 2048 pixels using 89 perspective views and 28 sampling steps.</figcaption>
+          <figcaption>
+            We use FLUX.1-dev to generate 4096 × 2048 equirectangular panoramas. We arrange 89 perspective views on a spherical Fibonacci lattice,
+            each with an 80° field of view.
+          </figcaption>
         </figure>
       </section>
 
@@ -141,63 +143,106 @@ search: false
         <div class="abstract">
           <h2 id="abstract">Abstract</h2>
           <p>
-            A text-to-image model can generate a detailed view in one direction. How can we make many such views agree on a single scene, including
-            directly above and below the viewer?
+            We propose XX Project, a training-free method for full spherical panorama generation through diffusion synchronization. Existing
+            synchronization approaches coordinate perspective views through a shared panoramic latent representation. However, projecting noisy
+            latents can alter the noise statistics expected by pretrained denoisers, while geometric transformations of latent features do not
+            necessarily correspond to those of the decoded images.
           </p>
           <p>
-            We synchronize the views at each diffusion step by treating the model’s clean image predictions as overlapping photographs. Small
-            misalignments can blur edges when we average colors. We use screened Poisson reconstruction to preserve local contrast while keeping
-            colors consistent across the panorama. This process works with a pretrained image model and requires no panorama-specific training.
+            We address these challenges by connecting diffusion synchronization with classical image-domain panorama reconstruction. We project and
+            blend predicted clean images decoded from the latents, treating them as overlapping photographs in a classical panorama pipeline. To
+            preserve detail that direct averaging can blur, we synchronize the views through screened Poisson reconstruction, fitting a combined
+            image-gradient field while remaining close to a shared color reference. At each step, we project the reconstructed panorama back into each
+            view and re-noise the resulting estimates for the next sampling step.
+          </p>
+          <p>
+            Our approach integrates classical projection and gradient-domain blending into generation without panorama-specific training. We
+            demonstrate improved panorama quality over existing training-based and training-free approaches and show that our method applies across
+            multiple pretrained generative backbones.
           </p>
         </div>
-        <h2>How it works</h2>
+        <h2 id="pipeline-title">Gradient-domain synchronization</h2>
+        <p class="intro-line">
+          We cover the spherical domain with overlapping perspective views and run a diffusion process for each view. At each step, we synchronize
+          their predicted clean images through image-domain projection and gradient-domain blending.
+        </p>
+        <figure class="pipeline">
+          <div class="diagram" role="region" aria-labelledby="pipeline-title" tabindex="0">
+            <img
+              src="./media/pipeline.png"
+              width="2508"
+              height="408"
+              loading="lazy"
+              alt="One sampling step, from noisy view latents through clean image prediction and screened Poisson reconstruction to residual correction and re-noising."
+            />
+          </div>
+          <figcaption>Scroll horizontally to follow the full sampling step.</figcaption>
+        </figure>
         <ol class="steps">
           <li>
-            <img src="./views.svg" width="310" height="150" alt="" />
-            <h3>Predict clean views</h3>
+            <h3>Clean-image prediction</h3>
             <p>
-              At each step, the diffusion model estimates a clean image for each camera. We project these overlapping predictions onto a shared
-              sphere.
+              At each sampling step, the pretrained model predicts a clean latent
+              <math
+                ><msubsup
+                  ><mi>z</mi><mrow><mn>0</mn><mo>|</mo><mi>t</mi></mrow
+                  ><mi>i</mi></msubsup
+                ></math
+              >
+              from each view’s noisy latent
+              <math
+                ><msubsup><mi>z</mi><mi>t</mi><mi>i</mi></msubsup></math
+              >. We decode these predictions and project the resulting images onto the panoramic canvas.
             </p>
           </li>
           <li>
-            <img src="./blend.svg" width="310" height="150" alt="" />
-            <h3>Blend image gradients</h3>
+            <h3>Screened Poisson reconstruction</h3>
             <p>
-              We combine the strongest gradients from the views. A screened Poisson solver fits these changes in intensity while staying close to a
-              shared color average.
+              We compute the color reference <var>R<sub>t</sub></var> by weighted averaging and construct the guidance field
+              <var>G<sub>t</sub></var> by selecting the strongest gradient among the overlapping predictions. We reconstruct the shared panorama
+              <var>J<sub>t</sub></var> by solving the screened Poisson objective, fitting the guidance field while remaining close to the color
+              reference.
             </p>
           </li>
           <li>
-            <img src="./project.svg" width="310" height="150" alt="" />
-            <h3>Update each view</h3>
+            <h3>VAE residual correction</h3>
             <p>
-              We project the reconstructed panorama back into each camera and add noise for the next step. Each view now shares information with its
-              neighbors.
+              We project <var>J<sub>t</sub></var> into each perspective view and encode it. We add the difference between each view’s clean-latent
+              prediction and the re-encoding of its decoded image. We re-noise the corrected estimates for the next sampling step and repeat this
+              process to obtain the final panorama <var>J<sub>0</sub></var
+              >.
             </p>
           </li>
         </ol>
       </section>
 
       <section class="wrap section" id="comparison" aria-labelledby="comparison-heading">
-        <h2 id="comparison-heading">What changes with gradient blending?</h2>
+        <h2 id="comparison-heading">Ablation study</h2>
         <p class="intro-line">
-          We keep the prompts, seed and camera layout fixed and change how we combine the views. The two runs can produce different scene layouts.
+          We compare the full method with a variant that removes gradient-domain synchronization. Replacing screened Poisson reconstruction with
+          weighted RGB averaging blurs fine structures, including tree branches and the edges of stone blocks.
         </p>
         <div class="pair-select" role="group" aria-label="Comparison scene" hidden>
           <button type="button" aria-pressed="true" data-scene="forest" data-average="./media/forest-rgb.webp" data-result="./media/forest.webp">
-            Misty forest
+            Forest
           </button>
           <button type="button" aria-pressed="false" data-scene="ruins" data-average="./media/ruins-rgb.webp" data-result="./media/ruins.webp">
-            Ancient ruins
+            Ruins
           </button>
         </div>
         <figure class="pair">
           <div class="split">
-            <img class="blended" loading="lazy" src="./media/forest.webp" width="4096" height="2048" alt="Gradient blending in the misty forest" />
-            <img class="averaged" loading="lazy" src="./media/forest-rgb.webp" width="4096" height="2048" alt="RGB averaging in the misty forest" />
+            <img
+              class="blended"
+              loading="lazy"
+              src="./media/forest.webp"
+              width="4096"
+              height="2048"
+              alt="Forest with screened Poisson reconstruction"
+            />
+            <img class="averaged" loading="lazy" src="./media/forest-rgb.webp" width="4096" height="2048" alt="Forest with weighted RGB averaging" />
             <span class="label left glass">RGB averaging</span>
-            <span class="label right glass">Gradient blending</span>
+            <span class="label right glass">Screened Poisson</span>
             <input
               type="range"
               min="0"
@@ -213,7 +258,7 @@ search: false
               </svg>
             </span>
           </div>
-          <figcaption id="inspect" aria-live="polite">Compare fine branches and the texture of moss along the stream.</figcaption>
+          <figcaption id="inspect" aria-live="polite">Compare the fine tree branches in the two panoramas.</figcaption>
         </figure>
       </section>
     </main>
