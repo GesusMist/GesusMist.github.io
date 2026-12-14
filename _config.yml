@@ -14,7 +14,7 @@ footer_text: >
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: Shi Gu, 顾实, Texas A&M University, panorama generation, video generation, 4D generation, multi-view consistency, temporal consistency
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: globe.svg
+icon: shi-head.png
 
 url: https://gesusmist.github.io
 baseurl: # the subpath of your site, e.g. /blog/. Leave blank for root
@@ -252,6 +252,7 @@ exclude:
   - assets/pdf/example_pdf.pdf
   - assets/img/prof_pic.jpg
   - assets/img/prof_pic_color.png
+  - assets/img/stylizedShi.jpg
   - signature.HEIC
   - resume.pdf
   - "*SOP*.pdf"
