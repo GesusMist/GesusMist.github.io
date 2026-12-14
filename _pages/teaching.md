@@ -1,8 +1,8 @@
 ---
-layout: page
+layout: academic
 permalink: /teaching/
 title: Teaching
-description: Courses I have served as a teaching assistant for.
+description: Courses I taught as a teaching assistant at ShanghaiTech University.
 nav: true
 nav_order: 6
 courses:

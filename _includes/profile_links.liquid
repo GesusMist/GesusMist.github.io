@@ -1,0 +1,42 @@
+<ul class="contacts" aria-label="Contact and profiles">
+  {% if site.email %}
+    <li>
+      <a href="mailto:{{ site.email | encode_email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        Email
+      </a>
+    </li>
+  {% endif %}
+  {% if site.scholar_userid %}
+    <li>
+      <a href="https://scholar.google.com/citations?user={{ site.scholar_userid }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M1 9 12 3l11 6-11 6L1 9Z M5 11.2V17q7 5.5 14 0v-5.8M22 10v6"/>
+        </svg>
+        Google Scholar
+      </a>
+    </li>
+  {% endif %}
+  {% if site.github_username %}
+    <li>
+      <a href="https://github.com/{{ site.github_username }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.35-1.29-1.71-1.29-1.71-1.06-.73.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.11-.76.41-1.27.74-1.57-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.13-.12-.29-.52-1.47.11-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.82 0c2.22-1.51 3.19-1.2 3.19-1.2.64 1.61.24 2.79.12 3.08.75.82 1.2 1.86 1.2 3.13 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+        </svg>
+        GitHub
+      </a>
+    </li>
+  {% endif %}
+  {% if site.linkedin_username %}
+    <li>
+      <a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1.5A1.5 1.5 0 0 0 1.5 3v18A1.5 1.5 0 0 0 3 22.5h18a1.5 1.5 0 0 0 1.5-1.5V3A1.5 1.5 0 0 0 21 1.5ZM6.3 4.4a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6ZM4.75 9.5h3.1v10h-3.1Zm5.1 0h3v1.38h.04a3.29 3.29 0 0 1 2.97-1.63c3.17 0 3.75 2.08 3.75 4.8v5.45h-3.12v-4.86c0-1.16-.02-2.66-1.62-2.66-1.62 0-1.88 1.26-1.88 2.58v4.94H9.85Z"/>
+        </svg>
+        LinkedIn
+      </a>
+    </li>
+  {% endif %}
+</ul>

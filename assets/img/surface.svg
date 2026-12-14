@@ -1,0 +1,8 @@
+---
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" preserveAspectRatio="none" fill="none" stroke="#6798c4" stroke-width=".85">
+  <!-- A ruled surface between two cubic curves. -->
+  {% for i in (0..24) %}
+    <path d="M-10 {{ 275 | plus: i }} C262 {{ i | times: 15 | plus: 76 }} 337 {{ i | times: 4 | plus: 490 }} 660 {{ i | times: 7 | plus: 12 }}"/>
+  {% endfor %}
+</svg>
