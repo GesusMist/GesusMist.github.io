@@ -1,0 +1,224 @@
+---
+layout: null
+permalink: /xx-project/
+title: XX Project
+sitemap: false
+nav: false
+search: false
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>XX Project · 360° Panorama Generation</title>
+    <link rel="icon" type="image/svg+xml" href="./mark.svg" />
+    <link rel="stylesheet" href="./project.css" />
+    <script src="./viewer.js" defer></script>
+  </head>
+  <body id="top">
+    <a href="#gallery" class="skip">Skip to panoramas</a>
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="./mark.svg" width="34" height="34" alt="" />XX Project</a>
+      <nav aria-label="Project">
+        <a href="#gallery">Gallery</a>
+        <a href="#method">Method</a>
+        <a href="#comparison">Comparison</a>
+      </nav>
+    </header>
+    <main>
+      <div class="wrap introduction">
+        <h1><span>360°</span> Panorama Generation</h1>
+        <p>We blend image gradients across overlapping views to generate detailed panoramas from text without additional training.</p>
+      </div>
+
+      <section class="wrap" id="gallery" aria-label="Panorama gallery">
+        <figure>
+          <div class="stage" id="viewer">
+            <img
+              class="flat"
+              src="./media/balloons.webp"
+              alt="Hot air balloons above winding paths through rolling green hills"
+              width="4096"
+              height="2048"
+              fetchpriority="high"
+            />
+            <canvas hidden tabindex="0" aria-label="Interactive panorama" aria-describedby="directions"></canvas>
+            <p id="directions" class="sr">Drag or use arrow keys to look around. Use plus and minus to zoom, and Home to reset the view.</p>
+            <div class="modes glass" role="group" aria-label="Projection" hidden>
+              <button type="button" id="sphere" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" />
+                  <ellipse cx="12" cy="12" rx="4.2" ry="9" />
+                  <path d="M3 12h18" />
+                </svg>
+                360° view
+              </button>
+              <button type="button" id="flat" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 5h20v14H2zM2 16l5-5 4 4 5-5 6 6" />
+                  <circle cx="13.5" cy="9" r="1" fill="currentColor" stroke="none" />
+                </svg>
+                Flat
+              </button>
+            </div>
+            <span class="hint glass" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 2v20m-4-4 4 4 4-4m0-12-4-4-4 4" />
+              </svg>
+              Drag to explore
+            </span>
+            <div class="stage-bottom">
+              <div class="scene-title" aria-live="polite" aria-atomic="true">
+                <span class="count">01 / 06</span>
+                <span id="scene-name">Balloon valley</span>
+              </div>
+              <div class="tools glass" role="group" aria-label="Viewer controls" hidden>
+                <button class="perspective" type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14" />
+                  </svg>
+                </button>
+                <button class="perspective" type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M12 5v14" />
+                  </svg>
+                </button>
+                <button class="perspective" type="button" id="reset" aria-label="Reset view" title="Reset view">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 4v6h6M4 10a8 8 0 1 1 .9 6" />
+                  </svg>
+                </button>
+                <button type="button" id="fullscreen" aria-label="Enter fullscreen" title="Enter fullscreen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p role="status" class="notice" hidden></p>
+          </div>
+          <div class="scenes" role="group" aria-label="Choose a panorama">
+            <a
+              href="./media/balloons.webp"
+              data-yaw="86"
+              data-pitch="11"
+              data-alt="Hot air balloons above winding paths through rolling green hills"
+              aria-current="true"
+            >
+              <img src="./media/balloons-small.webp" width="480" height="240" alt="" />
+              <span>Balloon valley</span>
+            </a>
+            <a href="./media/aurora.webp" data-yaw="-59" data-pitch="-7" data-alt="Green curtains of light over a field of blue icebergs">
+              <img src="./media/aurora-small.webp" width="480" height="240" alt="" />
+              <span>Northern lights</span>
+            </a>
+            <a href="./media/forest.webp" data-yaw="-110" data-pitch="-24" data-alt="Sunlight filtering through moss-covered trees beside a stream">
+              <img src="./media/forest-small.webp" width="480" height="240" alt="" />
+              <span>Misty forest</span>
+            </a>
+            <a href="./media/fireworks.webp" data-yaw="145" data-pitch="16" data-alt="Fireworks above a city skyline and illuminated bridges at dusk">
+              <img src="./media/fireworks-small.webp" width="480" height="240" alt="" />
+              <span>City lights</span>
+            </a>
+            <a href="./media/ruins.webp" data-yaw="-100" data-pitch="-5" data-alt="Ruined stone arches and columns beneath the Milky Way">
+              <img src="./media/ruins-small.webp" width="480" height="240" alt="" />
+              <span>Ancient ruins</span>
+            </a>
+            <a href="./media/reef.webp" data-yaw="58" data-pitch="-11" data-alt="Sunbeams falling on colorful corals and schools of fish">
+              <img src="./media/reef-small.webp" width="480" height="240" alt="" />
+              <span>Coral reef</span>
+            </a>
+          </div>
+          <figcaption>Generated with FLUX.1-dev at 4096 × 2048 pixels using 89 perspective views and 28 sampling steps.</figcaption>
+        </figure>
+      </section>
+
+      <section class="wrap section" id="method" aria-labelledby="abstract">
+        <div class="abstract">
+          <h2 id="abstract">Abstract</h2>
+          <p>
+            A text-to-image model can generate a detailed view in one direction. How can we make many such views agree on a single scene, including
+            directly above and below the viewer?
+          </p>
+          <p>
+            We synchronize the views at each diffusion step by treating the model’s clean image predictions as overlapping photographs. Small
+            misalignments can blur edges when we average colors. We use screened Poisson reconstruction to preserve local contrast while keeping
+            colors consistent across the panorama. This process works with a pretrained image model and requires no panorama-specific training.
+          </p>
+        </div>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <img src="./views.svg" width="310" height="150" alt="" />
+            <h3>Predict clean views</h3>
+            <p>
+              At each step, the diffusion model estimates a clean image for each camera. We project these overlapping predictions onto a shared
+              sphere.
+            </p>
+          </li>
+          <li>
+            <img src="./blend.svg" width="310" height="150" alt="" />
+            <h3>Blend image gradients</h3>
+            <p>
+              We combine the strongest gradients from the views. A screened Poisson solver fits these changes in intensity while staying close to a
+              shared color average.
+            </p>
+          </li>
+          <li>
+            <img src="./project.svg" width="310" height="150" alt="" />
+            <h3>Update each view</h3>
+            <p>
+              We project the reconstructed panorama back into each camera and add noise for the next step. Each view now shares information with its
+              neighbors.
+            </p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="wrap section" id="comparison" aria-labelledby="comparison-heading">
+        <h2 id="comparison-heading">What changes with gradient blending?</h2>
+        <p class="intro-line">
+          We keep the prompts, seed and camera layout fixed and change how we combine the views. The two runs can produce different scene layouts.
+        </p>
+        <div class="pair-select" role="group" aria-label="Comparison scene" hidden>
+          <button type="button" aria-pressed="true" data-scene="forest" data-average="./media/forest-rgb.webp" data-result="./media/forest.webp">
+            Misty forest
+          </button>
+          <button type="button" aria-pressed="false" data-scene="ruins" data-average="./media/ruins-rgb.webp" data-result="./media/ruins.webp">
+            Ancient ruins
+          </button>
+        </div>
+        <figure class="pair">
+          <div class="split">
+            <img class="blended" loading="lazy" src="./media/forest.webp" width="4096" height="2048" alt="Gradient blending in the misty forest" />
+            <img class="averaged" loading="lazy" src="./media/forest-rgb.webp" width="4096" height="2048" alt="RGB averaging in the misty forest" />
+            <span class="label left glass">RGB averaging</span>
+            <span class="label right glass">Gradient blending</span>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Share of the panorama shown with RGB averaging"
+              aria-describedby="inspect"
+              hidden
+            />
+            <span class="divider" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 24">
+                <path d="m9 8-4 4 4 4m6-8 4 4-4 4" />
+              </svg>
+            </span>
+          </div>
+          <figcaption id="inspect" aria-live="polite">Compare fine branches and the texture of moss along the stream.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="wrap">
+      <span>XX Project</span><a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
