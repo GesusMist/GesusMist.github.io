@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 150" fill="none">
+  <defs>
+    <g id="land">
+      <rect x="-39" y="-36" width="78" height="72" rx="4" fill="#fff"/>
+      <circle cx="18" cy="-15" r="7.5" fill="#ffb571"/>
+      <path d="M-38 18 -12-14 14 14 27-2 38 13V35H-38Z" fill="#d8e9ff"/>
+      <path d="M-38 25 -21 8 -5 19 9 5 38 29V35H-38Z" fill="#90baf8"/>
+      <rect x="-39" y="-36" width="78" height="72" rx="4" stroke="#285ab4" stroke-width="1.65"/>
+    </g>
+  </defs>
+  <path d="M35 78Q155-21 275 78" stroke="#7998ca" stroke-dasharray="3 4"/>
+  <use href="#land" transform="translate(80 83) rotate(-14)"/>
+  <use href="#land" transform="translate(230 83) rotate(14)"/>
+  <use href="#land" transform="translate(155 64)"/>
+  <path d="M116 37V96M194 37V96" stroke="#184199" stroke-width="2"/>
+</svg>
