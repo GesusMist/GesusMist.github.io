@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://GesusMist.github.io/sitemap.xml
+Sitemap: https://gesusmist.github.io/sitemap.xml
