@@ -14,11 +14,11 @@ search: false
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex" />
     <meta name="referrer" content="no-referrer" />
-    <title>GradPano · Training-Free Panorama Generation via Gradient-Domain Diffusion Synchronization</title>
+    <title>GradPano: Training-Free Panorama Generation via Gradient-Domain Diffusion Synchronization</title>
     <link rel="canonical" href="./" />
     <link rel="icon" type="image/svg+xml" href="./mark.svg" />
-    <link rel="stylesheet" href="./project.css" />
-    <script src="./viewer.js" defer></script>
+    <link rel="stylesheet" href="./project.css?v=2" />
+    <script src="./viewer.js?v=2" defer></script>
   </head>
   <body id="top">
     <a href="#gallery" class="skip">Skip to panoramas</a>
@@ -32,7 +32,7 @@ search: false
     </header>
     <main>
       <div class="wrap introduction">
-        <h1>Training-Free Panorama Generation <span>via Gradient-Domain Diffusion Synchronization</span></h1>
+        <h1>GradPano: Training-Free Panorama Generation <span>via Gradient-Domain Diffusion Synchronization</span></h1>
         <div class="resources" role="group" aria-label="Related links">
           <span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -329,8 +329,8 @@ search: false
             views for latitude rings and from 9 to 17 for the Fibonacci lattice.
           </p>
           <p data-for="lambda" hidden>
-            A smaller <var>λ</var> gives more weight to local gradients. At 0.1, pronounced outlines appear around the balloons and corals. Increasing
-            <var>λ</var> pulls the reconstruction closer to the smoother RGB average.
+            We use bilinear interpolation in both projection directions and vary only the color weight <var>λ</var>. At 0.1, strong gradients
+            emphasize the outlines of balloons and corals. Increasing <var>λ</var> brings the reconstruction closer to the smoother RGB average.
           </p>
         </div>
         <div class="study-controls" hidden>
@@ -351,10 +351,10 @@ search: false
             <var>λ</var>
             <button type="button" aria-pressed="true">0.1</button>
             <button type="button" aria-pressed="false">0.5</button>
-            <button type="button" aria-pressed="false">1</button>
-            <button type="button" aria-pressed="false">2</button>
-            <button type="button" aria-pressed="false">5</button>
-            <button type="button" aria-pressed="false">10</button>
+            <button type="button" aria-pressed="false">1.0</button>
+            <button type="button" aria-pressed="false" title="Show the reference panorama">1.5</button>
+            <button type="button" aria-pressed="false">3</button>
+            <button type="button" aria-pressed="false">9</button>
           </div>
           <button type="button" class="side-by-side" aria-pressed="false">
             <svg viewBox="0 0 24 24" aria-hidden="true">

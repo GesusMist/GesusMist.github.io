@@ -298,24 +298,29 @@
       const cut = Number(slider.value);
       split.style.setProperty("--cut", cut + "%");
       slider.setAttribute("aria-valuetext", cut + "% " + left.textContent + ", " + (100 - cut) + "% " + right.textContent);
-      left.hidden = !slider.hidden && cut < 10;
+      left.hidden = variant.hidden || (!slider.hidden && cut < 10);
       right.hidden = !slider.hidden && cut > 90;
     }
 
     function describe() {
       const scene = find('.pair-select [aria-pressed="true"]').textContent.trim();
       slider.setAttribute("aria-label", scene + " comparison divider");
+      if (variant.hidden) {
+        caption.textContent = scene + " · Reference at " + right.textContent + ". Select another color weight to compare.";
+        return;
+      }
       caption.textContent =
         scene +
         " · " +
         (slider.hidden ? left.textContent + " and " + right.textContent : "Drag the divider or use the arrow keys to compare the panoramas.");
     }
 
-    function toggleMode(paired) {
-      mode.setAttribute("aria-pressed", paired);
+    function updateMode() {
+      mode.disabled = variant.hidden;
+      const paired = !variant.hidden && mode.getAttribute("aria-pressed") === "true";
       split.toggleAttribute("data-paired", paired);
-      slider.hidden = paired;
-      find(".divider").hidden = paired;
+      slider.hidden = paired || variant.hidden;
+      find(".divider").hidden = slider.hidden;
       moveDivider();
       if (!split.matches("[aria-busy], [data-error]")) describe();
     }
@@ -333,6 +338,7 @@
       select(scene);
       const setting = find('.values:not([hidden]) [aria-pressed="true"]');
       const value = setting ? setting.textContent.trim() : "";
+      const referenceOnly = study === "lambda" && value === "1.5";
       const labels = {
         independent: ["Independent noise", "Full method"],
         "no-residual": ["No correction", "Full method"],
@@ -346,7 +352,7 @@
         example.hidden = example.dataset.example !== name;
       });
       const prefix = study === "rgb" ? "" : "ablations/";
-      const file = prefix + name + "-" + study + (value ? "-" + value : "");
+      const file = prefix + name + "-" + study + (value ? "-" + Number(value) : "");
 
       // A later selection may finish first. Only display a complete, matching pair.
       const id = ++request;
@@ -354,10 +360,10 @@
       split.removeAttribute("data-error");
       caption.textContent = "Loading comparison…";
       variant.loading = reference.loading = "eager";
-      variant.src = studyImage(file);
+      if (!referenceOnly) variant.src = studyImage(file);
       reference.src = studyImage(name);
       try {
-        await Promise.all([variant.decode(), reference.decode()]);
+        await Promise.all(referenceOnly ? [reference.decode()] : [variant.decode(), reference.decode()]);
       } catch (error) {
         if (id === request) {
           split.removeAttribute("aria-busy");
@@ -367,17 +373,20 @@
         return;
       }
       if (id !== request) return;
+      variant.hidden = referenceOnly;
       left.textContent = labels[study][0];
       right.textContent = labels[study][1];
       variant.alt = scene.textContent.trim() + " · " + left.textContent;
       reference.alt = scene.textContent.trim() + " · " + right.textContent;
-      moveDivider();
-      describe();
       split.removeAttribute("aria-busy");
+      updateMode();
     }
 
     slider.oninput = moveDivider;
-    mode.onclick = () => toggleMode(!slider.hidden);
+    mode.onclick = () => {
+      mode.setAttribute("aria-pressed", !slider.hidden);
+      updateMode();
+    };
     section.querySelectorAll('[role="group"] button').forEach((button) => {
       button.onclick = () => {
         select(button);
@@ -386,7 +395,7 @@
     });
     find(".study-select").hidden = false;
     find(".study-controls").hidden = false;
-    toggleMode(false);
+    updateMode();
   }
 
   document.querySelectorAll(".study").forEach(setupStudy);
